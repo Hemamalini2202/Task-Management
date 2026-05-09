@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div>
+    <!-- Stats Section -->
+    <div class="stats-grid">
+        <div class="card stat-card">
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-label">Total Tasks</div>
+        </div>
+        <div class="card stat-card">
+            <div class="stat-value" id="stat-pending" style="color: var(--warning-color)">0</div>
+            <div class="stat-label">Pending</div>
+        </div>
+        <div class="card stat-card">
+            <div class="stat-value" id="stat-progress" style="color: var(--primary-color)">0</div>
+            <div class="stat-label">In Progress</div>
+        </div>
+        <div class="card stat-card">
+            <div class="stat-value" id="stat-completed" style="color: var(--secondary-color)">0</div>
+            <div class="stat-label">Completed</div>
+        </div>
+    </div>
+
+    <!-- Controls Section -->
+    <div class="task-controls">
+        <div style="flex-grow: 1;">
+            <input type="text" id="searchInput" class="form-control" placeholder="Search tasks...">
+        </div>
+        <select id="statusFilter" class="form-control" style="width: auto;">
+            <option value="">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+        </select>
+        <select id="priorityFilter" class="form-control" style="width: auto;">
+            <option value="">All Priorities</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+        <button class="btn btn-primary" onclick="openTaskModal()">
+            <i class='bx bx-plus'></i> New Task
+        </button>
+    </div>
+
+    <!-- Tasks Grid -->
+    <div id="taskGrid" class="task-grid">
+        <!-- Tasks will be rendered here by JS -->
+    </div>
+</div>
+
+<!-- Task Modal -->
+<div id="taskModal" class="modal-overlay">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="modalTitle">Create Task</h3>
+            <button class="btn-icon" onclick="closeTaskModal()"><i class='bx bx-x' style="font-size: 1.5rem;"></i></button>
+        </div>
+        <form id="taskForm">
+            <div class="modal-body">
+                <input type="hidden" id="taskId">
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" id="taskTitle" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="taskDesc" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="flex gap-4">
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label">Due Date</label>
+                        <input type="date" id="taskDueDate" class="form-control">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label">Priority</label>
+                        <select id="taskPriority" class="form-control">
+                            <option value="High">High</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" id="statusGroup" style="display: none;">
+                    <label class="form-label">Status</label>
+                    <select id="taskStatus" class="form-control">
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeTaskModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Task</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
